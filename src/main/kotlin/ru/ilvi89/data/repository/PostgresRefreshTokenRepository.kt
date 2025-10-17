@@ -1,9 +1,11 @@
 package ru.ilvi89.data.repository
 
-import org.jetbrains.exposed.sql.*
-import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.less
+import org.jetbrains.exposed.sql.deleteWhere
+import org.jetbrains.exposed.sql.insertAndGetId
+import org.jetbrains.exposed.sql.selectAll
+import org.jetbrains.exposed.sql.transactions.transaction
 import ru.ilvi89.data.database.tables.RefreshTokens
 import ru.ilvi89.domain.model.RefreshToken
 import ru.ilvi89.domain.repository.RefreshTokenRepository
@@ -34,7 +36,8 @@ class PostgresRefreshTokenRepository : RefreshTokenRepository {
     
     override suspend fun findByToken(token: String): RefreshToken? {
         return transaction {
-            RefreshTokens.select(RefreshTokens.token eq token)
+            RefreshTokens.selectAll()
+                .where { RefreshTokens.token eq token }
                 .singleOrNull()
                 ?.let { row ->
                     RefreshToken(

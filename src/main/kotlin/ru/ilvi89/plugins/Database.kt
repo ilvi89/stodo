@@ -19,7 +19,13 @@ fun Application.configureDatabase() {
         jdbcUrl = config.url
         username = config.username
         password = config.password
-        driverClassName = "org.postgresql.Driver"
+        
+        // Determine driver based on URL
+        driverClassName = when {
+            config.url.startsWith("jdbc:h2:") -> "org.h2.Driver"
+            config.url.startsWith("jdbc:postgresql:") -> "org.postgresql.Driver"
+            else -> "org.postgresql.Driver"
+        }
         
         // Connection pool settings
         maximumPoolSize = 10
