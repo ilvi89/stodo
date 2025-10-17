@@ -1,0 +1,19 @@
+ktor:
+  application:
+    modules:
+      - ru.ilvi89.ApplicationKt.module
+  deployment:
+    port: 8080
+    host: 0.0.0.0
+
+database:
+  url: "jdbc:postgresql://localhost:5432/stodo"
+  username: "stodo_user"
+  password: "stodo_password"
+
+jwt:
+  secret: "your-256-bit-secret-key-here-make-it-very-long-and-secure"
+  issuer: "stodo-app"
+  audience: "stodo-users"
+  accessTokenExpiration: 900000  # 15 minutes in milliseconds
+  refreshTokenExpiration: 604800000  # 7 days in milliseconds

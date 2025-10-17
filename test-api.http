@@ -1,0 +1,40 @@
+### Test Registration
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "username": "ilvi89",
+  "password": "ilvi89"
+}
+
+### Test Login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "ilvi89",
+  "password": "ilvi89"
+}
+
+### Test Create Todo List
+POST http://localhost:8080/lists
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzdG9kby11c2VycyIsImlzcyI6InN0b2RvLWFwcCIsInVzZXJJZCI6NCwidXNlcm5hbWUiOiJpbHZpODkiLCJleHAiOjE3NjA2NjgyNzB9.1k8_wJGVrZBAcrBJ5TN2TScW3MeCd0dzqThx8jdykEk
+
+{
+  "title": "My First Todo List"
+}
+
+### Test Get Lists
+GET http://localhost:8080/lists
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzdG9kby11c2VycyIsImlzcyI6InN0b2RvLWFwcCIsInVzZXJJZCI6NCwidXNlcm5hbWUiOiJpbHZpODkiLCJleHAiOjE3NjA2NjgyNzB9.1k8_wJGVrZBAcrBJ5TN2TScW3MeCd0dzqThx8jdykEk
+
+### Test Create Todo Item
+POST http://localhost:8080/lists/1/items
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzdG9kby11c2VycyIsImlzcyI6InN0b2RvLWFwcCIsInVzZXJJZCI6NCwidXNlcm5hbWUiOiJpbHZpODkiLCJleHAiOjE3NjA2NjgyNzB9.1k8_wJGVrZBAcrBJ5TN2TScW3MeCd0dzqThx8jdykEk
+
+{
+  "title": "First Todo Item",
+  "description": "This is my first todo item"
+}
