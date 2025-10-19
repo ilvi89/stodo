@@ -20,5 +20,4 @@ class ApplicationTest {
         }
         assertEquals(HttpStatusCode.Created, response.status)
     }
-
 }
